@@ -14,7 +14,7 @@ class SeasonalNaive:
 
     name = "seasonal_naive"
 
-    def fit(self, history: pd.DataFrame) -> "SeasonalNaive":
+    def fit(self, history: pd.DataFrame) -> SeasonalNaive:
         self.last_week_ = history["sales"].iloc[-7:].to_numpy()
         return self
 
@@ -32,7 +32,7 @@ class CalendarRegression:
 
     name = "calendar_regression"
 
-    def fit(self, history: pd.DataFrame) -> "CalendarRegression":
+    def fit(self, history: pd.DataFrame) -> CalendarRegression:
         self.start_ = history.index[0]
         X = self._design(history.index)
         y = np.log1p(history["sales"].to_numpy())
