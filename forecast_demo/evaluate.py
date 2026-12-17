@@ -8,7 +8,7 @@ import pandas as pd
 def wape(actual: np.ndarray, forecast: np.ndarray) -> float:
     """Weighted absolute percentage error: total absolute error / total actual. Safe with zero days."""
     actual, forecast = np.asarray(actual, float), np.asarray(forecast, float)
-    return float(np.abs(actual - forecast).sum() / actual.sum())
+    return float((actual - forecast).sum() / actual.sum())
 
 
 def bias(actual: np.ndarray, forecast: np.ndarray) -> float:
