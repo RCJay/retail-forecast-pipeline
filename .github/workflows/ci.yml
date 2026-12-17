@@ -3,8 +3,11 @@
 # If any step fails, the run goes red and the commit or pull request shows it.
 name: CI
 
+# Pull requests are tested once, through the pull_request event. Pushes are tested
+# only on main, so each merge is checked and the README badge stays current.
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
