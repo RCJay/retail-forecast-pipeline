@@ -1,0 +1,5 @@
+# Packages the pipeline needs to run, pinned to exact versions so every run
+# (your laptop, CI, the scheduled job) uses the same code. Tested on Python 3.13.
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2

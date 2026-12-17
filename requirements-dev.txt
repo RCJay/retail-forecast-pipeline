@@ -1,0 +1,4 @@
+# Everything in requirements.txt, plus the tools for developing and checking the code.
+-r requirements.txt
+pytest==9.1.1
+ruff==0.16.9
