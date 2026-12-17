@@ -1,0 +1,35 @@
+# Continuous integration: check every push and pull request automatically.
+# GitHub starts a fresh Linux machine, installs the pinned packages, then lints and tests.
+# If any step fails, the run goes red and the commit or pull request shows it.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Get a copy of the repo onto the machine.
+      - uses: actions/checkout@v5
+
+      # 2. Install the Python version the project is tested on. The cache stores downloaded
+      #    packages between runs and starts again whenever requirements files change.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      # 3. Install the exact pinned versions, including pytest and ruff.
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      # 4. Lint: catch errors and messy code without running it. Rules live in ruff.toml.
+      - name: Lint with ruff
+        run: ruff check .
+
+      # 5. Test: run the pytest suite.
+      - name: Run tests
+        run: python -m pytest -q

@@ -1,5 +1,7 @@
 # Daily sales forecast: a small, testable example
 
+[![CI](https://github.com/RCJay/retail-forecast-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/RCJay/retail-forecast-pipeline/actions/workflows/ci.yml)
+
 Starter skeleton for interview prep. Rewrite it in your own way before you show it, so you can explain every line.
 
 ## What it does
@@ -31,7 +33,7 @@ python run.py                      # writes output/backtest.csv, output/weekly_f
 
 ## Working on it
 
-- Keep `python -m pytest -q` passing before every commit, and add a test for each new piece.
+- Keep `ruff check .` and `python -m pytest -q` passing before every commit, and add a test for each new piece. CI runs both on every push and pull request (`.github/workflows/ci.yml`); lint rules live in `ruff.toml`.
 - Never commit generated files: `output/` and `.venv/` are in `.gitignore`.
 - Make one change per commit, with a message that says what changed and why.
 
